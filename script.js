@@ -3364,8 +3364,8 @@ const MENUS = {
   },
   accountant: {
     ustawi: [['record','Contributions'],['payouts','Payout Requests'],['income','Income Approval'],['expenses','Ustawi Expenses'],['report','PDF Report']],
-    kikoba: [['kshares','Record Hisa'],['kdisburse','Toa Mkopo'],['krepay','Record Marejesho'],['khistory','Historia Marejesho'],['kfines','Faini'],['kexp','Kikoba Expenses']]
-  },
+    kikoba: [['kshares','Record Hisa'],['ksummary','Muhtasari'],['kdisburse','Toa Mkopo'],['krepay','Record Marejesho'],['khistory','Historia Marejesho'],['kfines','Faini'],['kexp','Kikoba Expenses']]
+  }, 
   member: {
     ustawi: [['ustawi','Ustawi']],
     kikoba: [['kikoba','Kikoba']]
@@ -3407,6 +3407,7 @@ function openTab(key, group, keepMenuOpen){
   openGroup = group || openGroup;
   activeKey = key;
   document.body.dataset.group = openGroup;
+     document.body.dataset.key = key;
   const isKikoba = openGroup === 'kikoba';
 
   if(currentProfile.role === 'chairman'){
