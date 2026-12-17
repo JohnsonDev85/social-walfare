@@ -320,3 +320,29 @@ footer a:hover{
   color: #9fd6ff;
   text-decoration: underline;
 }
+/* ===== LEFT MENU ===== */
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:250px;background:#10241D;color:#fff;display:flex;flex-direction:column;padding:22px 14px;overflow-y:auto;z-index:30;transition:transform .25s;}
+.side-brand{font-weight:800;font-size:1.05rem;padding:0 10px 18px;}
+.side-brand small{display:block;font-weight:500;font-size:.72rem;opacity:.6;}
+#sideNav{flex:1;}
+#sideNav button{width:100%;text-align:left;background:none;color:#C9D6D0;padding:12px;border-radius:10px;font-weight:600;font-size:.86rem;margin-bottom:4px;}
+#sideNav button:hover{background:rgba(255,255,255,.07);}
+#sideNav button.active{background:var(--accent);color:#fff;}
+.side-user{display:flex;flex-direction:column;gap:8px;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;}
+.side-user .h-role{font-size:.68rem;text-transform:uppercase;opacity:.6;}
+.side-logout{background:rgba(255,255,255,.1);color:#fff;padding:10px;border-radius:10px;font-weight:700;}
+#appShell{padding-left:250px;min-height:100vh;}
+#appShell:not(.hidden) ~ footer{margin-left:250px;width:auto;}
+#appBody > .tabs-row{display:none;}
+.card{overflow-x:auto;}
+.topbar,.overlay{display:none;}
+
+@media (max-width:860px){
+  .sidebar{transform:translateX(-100%);}
+  #appShell{padding-left:0;}
+  #appShell:not(.hidden) ~ footer{margin-left:0;}
+  .topbar{display:flex;gap:14px;align-items:center;position:sticky;top:0;background:#fff;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;z-index:10;}
+  .topbar button{background:none;font-size:1.4rem;}
+  body.menu-open .sidebar{transform:none;}
+  body.menu-open .overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;}
+}
