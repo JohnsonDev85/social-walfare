@@ -3419,19 +3419,21 @@ function showHome(){
   activeKey = null;
 
   const slides = [
-    ['s1','🤝','Umoja','Umoja wetu ni nguvu yetu.'],
-    ['s2','❤️','Upendo','Tunajaliana wakati wa raha na shida.'],
-    ['s3','🌱','Ushirikiano','Pamoja tunajenga, pamoja tunakua.']
+    ['umoja.jpg','center 45%','Umoja','Jamii moja, matumaini yasiyo na mwisho.<br>Pamoja tunajenga kesho yenye nuru.'],
+    ['upendo.jpg','center 38%','Upendo','Msingi wa kujali na kuthaminiana.'],
+    ['mshikamano.jpg','center 55%','Mshikamano','Kubebana na kusimama pamoja kila wakati.'],
+    ['hisa.jpg','center 52%','Hisa','Kila hisa ni hatua kuelekea maendeleo.<br>Tunachangia leo, tunavuna kesho.']
   ];
-  const slideHTML = ([cls,icon,title,text]) =>
-    `<div class="slide ${cls}"><div class="icon">${icon}</div><h2>${title}</h2><p>${text}</p></div>`;
+  const slideHTML = ([img,pos,title,text]) =>
+    `<div class="slide"><img src="./${img}" alt="${title}" style="object-position:${pos}">
+      <div class="caption"><h2>${title}</h2><p>${text}</p></div></div>`;
 
   document.getElementById('appBody').innerHTML = `
     <h1 style="margin-bottom:16px;">Karibu, ${escapeHTML(currentProfile.name.split(' ')[0])}!</h1>
     <div class="slider">
       <div class="track">${[...slides, slides[0]].map(slideHTML).join('')}</div>
     </div>
-    <div class="dots"><span></span><span></span><span></span></div>
+    <div class="dots"><span></span><span></span><span></span><span></span></div>
   `;
   renderSideNav();
 }
