@@ -3417,8 +3417,22 @@ function openTab(key, group, keepMenuOpen){
 function showHome(){
   openGroup = null;
   activeKey = null;
-  document.getElementById('appBody').innerHTML =
-    `<div class="empty-state">Karibu, ${escapeHTML(currentProfile.name)}. Chagua Ustawi au Kikoba kwenye menu.</div>`;
+
+  const slides = [
+    ['s1','🤝','Umoja','Umoja wetu ni nguvu yetu.'],
+    ['s2','❤️','Upendo','Tunajaliana wakati wa raha na shida.'],
+    ['s3','🌱','Ushirikiano','Pamoja tunajenga, pamoja tunakua.']
+  ];
+  const slideHTML = ([cls,icon,title,text]) =>
+    `<div class="slide ${cls}"><div class="icon">${icon}</div><h2>${title}</h2><p>${text}</p></div>`;
+
+  document.getElementById('appBody').innerHTML = `
+    <h1 style="margin-bottom:16px;">Karibu, ${escapeHTML(currentProfile.name.split(' ')[0])}!</h1>
+    <div class="slider">
+      <div class="track">${[...slides, slides[0]].map(slideHTML).join('')}</div>
+    </div>
+    <div class="dots"><span></span><span></span><span></span></div>
+  `;
   renderSideNav();
 }
 
