@@ -72,19 +72,22 @@
   </div> 
 </div>  
 <div id="appShell" class="hidden">
-  <div class="app-header">
-    <div class="h-left">
-      <div class="h-title">Mfuko wa Ustawi — Kidegembye SS</div>
-      <div class="h-role" id="roleTag">—</div>
-    </div>
-    <div class="h-right">
+  <aside class="sidebar">
+    <div class="side-brand">Mfuko wa Ustawi<small>Kidegembye SS</small></div>
+    <nav id="sideNav"></nav>
+    <div class="side-user">
       <span id="userNameTag"></span>
-      <button class="btn btn-outline btn-sm" style="color:#FBF3E3; background-color:#0F7A5C;border-color:rgba(243,238,225,0.6);" onclick="doLogout()">Logout</button>
+      <span class="h-role" id="roleTag">—</span>
+      <button class="side-logout" onclick="doLogout()">Logout</button>
     </div>
+  </aside>
+  <div class="overlay" onclick="toggleMenu()"></div>
+  <div class="topbar">
+    <button onclick="toggleMenu()">☰</button>
+    <span>Mfuko wa Ustawi</span>
   </div>
   <div class="app-body" id="appBody"></div>
 </div>
-
 <footer>
   <p>&copy; 2026 JohnsonDev85. All rights reserved!</p>
   <p>Built by Johnson Yona</p>
