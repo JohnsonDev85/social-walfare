@@ -346,3 +346,6 @@ footer a:hover{
   body.menu-open .sidebar{transform:none;}
   body.menu-open .overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;}
 }
+#sideNav button.sub{padding:9px 12px 9px 34px;font-size:.8rem;font-weight:500;}
+#sideNav button.sub.current{background:rgba(255,255,255,.14);color:#fff;}
+body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
