@@ -349,3 +349,19 @@ footer a:hover{
 #sideNav button.sub{padding:9px 12px 9px 34px;font-size:.8rem;font-weight:500;}
 #sideNav button.sub.current{background:rgba(255,255,255,.14);color:#fff;}
 body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
+/* ===== BANNER ===== */
+.slider{overflow:hidden;border-radius:20px;box-shadow:var(--shadow);}
+.track{display:flex;width:400%;animation:slide 12s ease-in-out infinite;}
+.slide{width:25%;min-height:260px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;}
+.slide h2{color:#fff;font-size:2rem;}
+.slide .icon{font-size:3.5rem;animation:pulse 2s ease-in-out infinite;}
+.s1{background:linear-gradient(135deg,#0F7A5C,#0B5C45);}
+.s2{background:linear-gradient(135deg,#C0392B,#8E2A20);}
+.s3{background:linear-gradient(135deg,#1C3D5A,#0F2438);}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
+.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 12s infinite;}
+.dots span:nth-child(2){animation-delay:4s;}
+.dots span:nth-child(3){animation-delay:8s;}
+@keyframes slide{0%,25%{transform:translateX(0);}33.33%,58.33%{transform:translateX(-25%);}66.66%,91.66%{transform:translateX(-50%);}100%{transform:translateX(-75%);}}
+@keyframes pulse{50%{transform:scale(1.15);}}
+@keyframes dot{0%,30%{width:24px;background:#0F7A5C;}34%,96%{width:8px;background:#B9C6C1;}100%{width:24px;background:#0F7A5C;}}
