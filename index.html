@@ -5,6 +5,9 @@
     <link rel="stylesheet" href="./style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MFUKO WA USTAWI WA JAMII - KIDEGEMBYE SS</title>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0F7A5C">
+<link rel="apple-touch-icon" href="./icon-192.png">
   </head>
   <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,5 +99,8 @@
 </footer>
 
     <script src="./script.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+</script>
   </body>
 </html>
