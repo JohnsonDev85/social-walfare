@@ -1,4 +1,5 @@
-/* =========================================================
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@600;700&display=swap');/* =========================================================
    TOKENS — "Mkono kwa Mkono" (Mobile Money aesthetic)
    ========================================================= */
 :root{
@@ -351,33 +352,23 @@ footer a:hover{
 body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
 /* ===== BANNER ===== */
 .slider{overflow:hidden;border-radius:20px;box-shadow:var(--shadow);}
-.track{display:flex;width:400%;animation:slide 12s ease-in-out infinite;}
-.slide{width:25%;min-height:260px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;}
-.slide h2{color:#fff;font-size:2rem;}
-.slide .icon{font-size:3.5rem;animation:pulse 2s ease-in-out infinite;}
-.s1{background:linear-gradient(135deg,#0F7A5C,#0B5C45);}
-.s2{background:linear-gradient(135deg,#C0392B,#8E2A20);}
-.s3{background:linear-gradient(135deg,#1C3D5A,#0F2438);}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
-.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 12s infinite;}
-.dots span:nth-child(2){animation-delay:4s;}
-.dots span:nth-child(3){animation-delay:8s;}
-@keyframes slide{0%,25%{transform:translateX(0);}33.33%,58.33%{transform:translateX(-25%);}66.66%,91.66%{transform:translateX(-50%);}100%{transform:translateX(-75%);}}
-@keyframes pulse{50%{transform:scale(1.15);}}
-@keyframes dot{0%,30%{width:24px;background:#0F7A5C;}34%,96%{width:8px;background:#B9C6C1;}100%{width:24px;background:#0F7A5C;}}
-/* ===== BANNER ===== */
-.slider{overflow:hidden;border-radius:20px;box-shadow:var(--shadow);}
-.track{display:flex;width:500%;animation:slide 20s ease-in-out infinite;}
+.track{display:flex;width:500%;animation:slide 10s ease-in-out infinite;}
 .slide{width:20%;height:clamp(400px,65vh,560px);position:relative;}
 .slide img{width:100%;height:100%;object-fit:cover;display:block;}
-.caption{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 26px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85));}
-.caption h2{color:#fff;font-size:2.2rem;}
-.caption p{color:#fff;font-size:1.05rem;font-weight:600;}
+.caption{position:absolute;left:14px;right:14px;bottom:14px;padding:18px 20px;text-align:center;border-radius:16px;background:rgba(10,30,24,.55);backdrop-filter:blur(3px);}
+.caption h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:2.4rem;color:#FFD166;}
+.caption p{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:1.08rem;color:#FFF8E7;}
+.slide:nth-child(2) h2{color:#FF9E9E;}
+.slide:nth-child(3) h2{color:#8ED8FF;}
+.slide:nth-child(4) h2{color:#A8E6A1;}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
-.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 20s infinite;}
-.dots span:nth-child(2){animation-delay:5s;}
-.dots span:nth-child(3){animation-delay:10s;}
-.dots span:nth-child(4){animation-delay:15s;}
+.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 10s infinite;}
+.dots span:nth-child(2){animation-delay:2.5s;}
+.dots span:nth-child(3){animation-delay:5s;}
+.dots span:nth-child(4){animation-delay:7.5s;}
 @keyframes slide{0%,20%{transform:translateX(0);}25%,45%{transform:translateX(-20%);}50%,70%{transform:translateX(-40%);}75%,95%{transform:translateX(-60%);}100%{transform:translateX(-80%);}}
 @keyframes dot{0%,22%{width:24px;background:#0F7A5C;}25%,97%{width:8px;background:#B9C6C1;}100%{width:24px;background:#0F7A5C;}}
+
+/* ===== TABS NA CARDS ===== */
 #accountantContent > .tabs-row, #chairmanContent > .tabs-row{display:none;}
+body:not([data-key="ksummary"]) #accountantContent > .grid{display:none;}
