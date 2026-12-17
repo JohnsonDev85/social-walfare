@@ -380,3 +380,4 @@ body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
 .dots span:nth-child(4){animation-delay:15s;}
 @keyframes slide{0%,20%{transform:translateX(0);}25%,45%{transform:translateX(-20%);}50%,70%{transform:translateX(-40%);}75%,95%{transform:translateX(-60%);}100%{transform:translateX(-80%);}}
 @keyframes dot{0%,22%{width:24px;background:#0F7A5C;}25%,97%{width:8px;background:#B9C6C1;}100%{width:24px;background:#0F7A5C;}}
+#accountantContent > .tabs-row, #chairmanContent > .tabs-row{display:none;}
