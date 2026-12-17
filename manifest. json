@@ -1,6 +1,6 @@
 {
-  "name": "Mfuko wa Ustawi - Kidegembye SS",
-  "short_name": "Mfuko Ustawi",
+    "name": "JohKikoba App",
+  "short_name": "JohKikoba",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
