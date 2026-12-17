@@ -3448,9 +3448,9 @@ function showHome(){
     </div>
     <div class="dots"><span></span><span></span><span></span><span></span></div>
     <div class="promo">
-      <h3>Mfumo huu umebuniwa na Johnson Yona</h3>
-      <p>Unahitaji mfumo wa kisasa kwa kikundi, shule au biashara yako? Wasiliana nami.</p>
-      <a href="tel:+255774633472">📞 0774 633 472</a>
+      <h3>Mfumo huu umetengenezwa na JohTech Company Ltd</h3>
+      <p>Unahitaji mfumo wa kisasa kwa kikundi, shule au biashara yako? Wasiliana nasi.</p>
+      <a href="tel:+255774633472">📞 +255774 633 472 / +255624 399 338</a>
     </div>
   `;
   renderSideNav();
