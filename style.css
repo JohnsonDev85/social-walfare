@@ -362,7 +362,7 @@ body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
 .slide:nth-child(3) h2{color:#8ED8FF;}
 .slide:nth-child(4) h2{color:#A8E6A1;}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
-.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 10s infinite;}
+.dots span{width:8px;height:8px;border-radius:99px;background:#B9C6C1;animation:dot 15s infinite;}
 .dots span:nth-child(2){animation-delay:3s;}
 .dots span:nth-child(3){animation-delay:5s;}
 .dots span:nth-child(4){animation-delay:7.5s;}
