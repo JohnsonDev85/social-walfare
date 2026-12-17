@@ -3364,12 +3364,9 @@ const MENUS = {
   },
   accountant: {
     ustawi: [['record','Contributions'],['payouts','Payout Requests'],['income','Income Approval'],['expenses','Ustawi Expenses'],['report','PDF Report']],
-    kikoba: [['kshares','Record Hisa'],['ksummary','Muhtasari'],['kdisburse','Toa Mkopo'],['krepay','Record Marejesho'],['khistory','Historia Marejesho'],['kfines','Faini'],['kexp','Kikoba Expenses']]
-  }, 
-  member: {
-    ustawi: [['ustawi','Ustawi']],
-    kikoba: [['kikoba','Kikoba']]
-  }
+    kikoba: [['kshares','Record Hisa'],['kdisburse','Toa Mkopo'],['krepay','Record Marejesho'],['khistory','Historia Marejesho'],['kfines','Faini'],['kexp','Kikoba Expenses']]
+  },
+  member: { ustawi: [['ustawi','Ustawi']], kikoba: [['kikoba','Kikoba']] }
 };
 const GROUP_LABELS = { ustawi:'🤝 Ustawi', kikoba:'🏦 Kikoba' };
 let openGroup = null;
@@ -3386,7 +3383,8 @@ async function renderSideNav(){
     await fetchKikobaMembers();
     if(!isKikobaActiveMember(currentUser.uid)) groups = ['ustawi'];
   }
-  document.getElementById('sideNav').innerHTML = groups.map(g=>{
+  const home = `<button class="${openGroup?'':'active'}" onclick="goHome()">🏠 Dashboard</button>`;
+  document.getElementById('sideNav').innerHTML = home + groups.map(g=>{
     const items = MENUS[role][g];
     let html = `<button class="${openGroup===g?'active':''}" onclick="openMenuGroup('${g}')">${GROUP_LABELS[g]}</button>`;
     if(openGroup===g && items.length>1){
@@ -3407,7 +3405,7 @@ function openTab(key, group, keepMenuOpen){
   openGroup = group || openGroup;
   activeKey = key;
   document.body.dataset.group = openGroup;
-     document.body.dataset.key = key;
+  document.body.dataset.key = key;
   const isKikoba = openGroup === 'kikoba';
 
   if(currentProfile.role === 'chairman'){
@@ -3419,9 +3417,13 @@ function openTab(key, group, keepMenuOpen){
   } else {
     switchMemberTab(key);
   }
-
   renderSideNav();
   if(!keepMenuOpen) document.body.classList.remove('menu-open');
+}
+
+function goHome(){
+  showHome();
+  document.body.classList.remove('menu-open');
 }
 
 function showHome(){
@@ -3440,12 +3442,52 @@ function showHome(){
 
   document.getElementById('appBody').innerHTML = `
     <h1 style="margin-bottom:16px;">Karibu, ${escapeHTML(currentProfile.name.split(' ')[0])}!</h1>
+    <div id="homeCards"></div>
     <div class="slider">
       <div class="track">${[...slides, slides[0]].map(slideHTML).join('')}</div>
     </div>
     <div class="dots"><span></span><span></span><span></span><span></span></div>
+    <div class="promo">
+      <h3>Mfumo huu umebuniwa na Johnson Yona</h3>
+      <p>Unahitaji mfumo wa kisasa kwa kikundi, shule au biashara yako? Wasiliana nami.</p>
+      <a href="tel:+255774633472">📞 0774 633 472</a>
+    </div>
   `;
   renderSideNav();
+  loadHomeCards();
+}
+
+async function loadHomeCards(){
+  const box = document.getElementById('homeCards');
+  if(!box || myRole() === 'member') return;
+  try{
+    const [shares, repays, expenses, loans, fines] = (await Promise.all([
+      db.collection('kikobaShares').get(),
+      db.collection('kikobaRepayments').get(),
+      db.collection('kikobaExpenses').where('status','==','paid').get(),
+      db.collection('kikobaLoans').get(),
+      db.collection('kikobaFines').get()
+    ])).map(s => s.docs.map(d => d.data()));
+
+    const sum = (list, fn) => list.reduce((t,x)=> t + Number(fn(x)||0), 0);
+    const totalShares = sum(shares, s=>s.shares);
+    const totalFines = sum(fines, f=>f.amount);
+    const income = totalFines + sum(repays, r=> r.internalInterestPortion !== undefined ? r.internalInterestPortion : r.interestPortion);
+    const profit = income - sum(expenses, e=>e.amount);
+    const lent = sum(loans.filter(l=>l.status==='active'), l=> l.remainingPrincipal !== undefined ? l.remainingPrincipal : l.principal);
+    const capital = totalShares * KIKOBA_SHARE_PRICE + profit - lent;
+
+    const card = (label, value) => `<div class="stat-card"><div class="label">${label}</div><div class="value">${value}</div></div>`;
+    box.innerHTML = `<div class="grid grid-3">
+      ${card('Jumla ya Hisa', totalShares)}
+      ${card('Thamani ya Hisa moja', 'TZS ' + fmtTZS(Math.round(totalShares ? income/totalShares : 0)))}
+      ${card('Faida (Riba)', 'TZS ' + fmtTZS(profit))}
+      ${card('Mtaji uliopo (Salio)', 'TZS ' + fmtTZS(Math.round(capital)))}
+      ${card('Jumla ya Faini', 'TZS ' + fmtTZS(totalFines))}
+    </div>`;
+  }catch(err){
+    box.innerHTML = `<div class="msg msg-error">Cards za Kikoba hazikupakia: ${escapeHTML(err.message)}</div>`;
+  }
 }
 
 function toggleMenu(){
