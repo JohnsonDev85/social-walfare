@@ -372,3 +372,8 @@ body.theme-accountant[data-group="kikoba"] #appBody > .grid{display:none;}
 /* ===== TABS NA CARDS ===== */
 #accountantContent > .tabs-row, #chairmanContent > .tabs-row{display:none;}
 body:not([data-key="ksummary"]) #accountantContent > .grid{display:none;}
+#homeCards{margin-bottom:20px;}
+.promo{margin-top:24px;padding:28px 20px;text-align:center;border-radius:20px;background:linear-gradient(135deg,#10241D,#0F7A5C);color:#fff;}
+.promo h3{color:#FFD166;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.5rem;}
+.promo p{margin:8px 0 14px;}
+.promo a{display:inline-block;background:#fff;color:#0B5C45;padding:10px 20px;border-radius:99px;font-weight:800;text-decoration:none;}
