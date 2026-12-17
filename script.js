@@ -213,6 +213,7 @@ function enterApp(){
   document.body.className = themeClassFor(currentProfile.role);
   document.getElementById('roleTag').textContent = roleLabel(currentProfile.role);
   document.getElementById('userNameTag').textContent = currentProfile.name;
+     renderSideNav();
 
   if(currentProfile.role === 'chairman') renderChairmanDashboard();
   else if(currentProfile.role === 'accountant') renderAccountantDashboard();
@@ -3356,4 +3357,35 @@ async function downloadKikobaLoansPDF(){
   });
 
   pdf.save(`Wanaokopa_Kikoba_${new Date().toISOString().split('T')[0]}.pdf`);
+}
+/* ===== LEFT MENU ===== */
+const MENUS = {
+  chairman: [['members','👥 Members'],['monthly','📅 Monthly Payments'],['newRequest','➕ New Payout'],['requests','📋 All Requests'],['income','💰 Income Report'],['expenses','🧾 Ustawi Expenses'],['kikoba','🏦 Kikoba']],
+  accountant: [['record','✍️ Contributions'],['payouts','📋 Payout Requests'],['income','💰 Income Approval'],['expenses','🧾 Ustawi Expenses'],['kikoba','🏦 Kikoba'],['report','📄 PDF Report']],
+  member: [['ustawi','🤝 Ustawi'],['kikoba','🏦 Kikoba']]
+};
+
+async function renderSideNav(){
+  const role = MENUS[currentProfile.role] ? currentProfile.role : 'member';
+  let items = MENUS[role];
+  if(role === 'member'){
+    await fetchKikobaMembers();
+    if(!isKikobaActiveMember(currentUser.uid)) items = [items[0]];
+  }
+  const active = { chairman: chairmanTab, accountant: accountantTab, member: memberTab }[role];
+  document.getElementById('sideNav').innerHTML = items.map(([key,label]) =>
+    `<button class="${key===active?'active':''}" onclick="openTab('${key}')">${label}</button>`
+  ).join('');
+}
+
+function openTab(key){
+  if(currentProfile.role === 'chairman') switchChairmanTab(key);
+  else if(currentProfile.role === 'accountant') switchAccountantTab(key);
+  else switchMemberTab(key);
+  renderSideNav();
+  document.body.classList.remove('menu-open');
+}
+
+function toggleMenu(){
+  document.body.classList.toggle('menu-open');
 }
