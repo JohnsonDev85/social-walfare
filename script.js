@@ -3360,11 +3360,11 @@ async function downloadKikobaLoansPDF(){
 const MENUS = {
   chairman: {
     ustawi: [['members','Members'],['monthly','Monthly Payments'],['newRequest','New Payout'],['requests','All Requests'],['income','Income Report'],['expenses','Ustawi Expenses']],
-    kikoba: [['kikoba','Kikoba']]
+    kikoba: [['kmembers','Kikoba Members'],['kexpenses','Kikoba Expenses']]
   },
   accountant: {
     ustawi: [['record','Contributions'],['payouts','Payout Requests'],['income','Income Approval'],['expenses','Ustawi Expenses'],['report','PDF Report']],
-    kikoba: [['kikoba','Kikoba']]
+    kikoba: [['kshares','Record Hisa'],['kdisburse','Toa Mkopo'],['krepay','Record Marejesho'],['khistory','Historia Marejesho'],['kfines','Faini'],['kexp','Kikoba Expenses']]
   },
   member: {
     ustawi: [['ustawi','Ustawi']],
@@ -3407,9 +3407,18 @@ function openTab(key, group, keepMenuOpen){
   openGroup = group || openGroup;
   activeKey = key;
   document.body.dataset.group = openGroup;
-  if(currentProfile.role === 'chairman') switchChairmanTab(key);
-  else if(currentProfile.role === 'accountant') switchAccountantTab(key);
-  else switchMemberTab(key);
+  const isKikoba = openGroup === 'kikoba';
+
+  if(currentProfile.role === 'chairman'){
+    if(isKikoba) kikobaChairmanSubTab = key;
+    switchChairmanTab(isKikoba ? 'kikoba' : key);
+  } else if(currentProfile.role === 'accountant'){
+    if(isKikoba) kikobaAccountantSubTab = key;
+    switchAccountantTab(isKikoba ? 'kikoba' : key);
+  } else {
+    switchMemberTab(key);
+  }
+
   renderSideNav();
   if(!keepMenuOpen) document.body.classList.remove('menu-open');
 }
